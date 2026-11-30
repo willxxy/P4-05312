@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a temporary scroll on a research paper, then return to the line you were reading.">
+  <title>Borrow a Scroll</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>Borrow a Scroll</span>
+      </div>
+      <button class="restart" type="button" id="restart">Restart demo</button>
+    </div>
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="reader">
+    <aside class="sidebar" aria-label="Reading tools">
+      <section class="borrow-card" aria-labelledby="borrow-title">
+        <h2 id="borrow-title">Try a lookup</h2>
+        <ol class="steps">
+          <li>Hold <kbd>B</kbd> to save your place.</li>
+          <li>Scroll or open <a href="#figure-1">Figure 1</a>.</li>
+          <li>Release <kbd>B</kbd> to snap back.</li>
+        </ol>
+        <div class="borrow-action">
+          <button class="borrow-button" type="button" id="borrow-button">Start borrowing</button>
+        </div>
+        <p class="borrow-status" id="borrow-status" role="status">Ready to borrow</p>
+      </section>
+
+      <nav class="outline" aria-labelledby="outline-title">
+        <h2 id="outline-title">In this paper</h2>
+        <a href="#abstract" aria-current="location">Abstract</a>
+        <a href="#background">Background</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#discussion">Discussion</a>
+        <a href="#notes">Notes</a>
+      </nav>
+    </aside>
+
+    <article class="paper" aria-labelledby="paper-title">
+      <header class="paper-header">
+        <p class="paper-meta">Research paper <span aria-hidden="true">/</span> Reader edition</p>
+        <h1 id="paper-title" tabindex="-1">How trees cool a city</h1>
+        <p class="paper-deck">What a bicycle-mounted thermometer revealed about summer heat in Madison, Wisconsin.</p>
+        <p class="paper-credit">Based on Ziter, Pedersen, Kucharik &amp; Turner · <cite>PNAS</cite>, 2019</p>
+        <a class="source-link" href="https://doi.org/10.1073/pnas.1817561116">Original paper</a>
+      </header>
+
+      <section id="abstract" class="paper-section" tabindex="-1">
+        <h2>Abstract</h2>
+        <p>The temperature you feel on a summer walk can change between blocks. A route can pass through a park, a mostly paved intersection, and a tree-lined neighborhood in minutes. Each has a different mix of surfaces, and each may expose the person walking to a different stretch of hot or cool air.</p>
+        <p class="reading-passage">In Madison, researchers used a bicycle to measure those differences. On summer afternoons, the coolest and hottest points on a ride differed by 3.5&nbsp;°C on average. The cooling associated with tree canopy became more pronounced as coverage increased at the scale of a city block. <span class="reference-sentence">A comparison of two equal increases in canopy shows how much that rate can change (<a class="reference" href="#figure-1">Figure 1</a>).</span></p>
+        <p>After dark, pavement mattered more. The study describes canopy and <span class="reference-sentence">impervious cover<a class="note-reference" href="#footnote-1" aria-label="Footnote 1"><sup>1</sup></a></span> separately so that the cooling from trees and the warming associated with pavement can be considered together.</p>
+      </section>
+
+      <section id="background" class="paper-section" tabindex="-1">
+        <h2>Background</h2>
+        <p>Think of the places you might stop on a walk home. A bench under a spreading tree, a patch of lawn, and a bench next to a parking lot are all plausible places to rest. Their temperatures may vary even if they are in the same neighborhood and the same weather forecast applies to all of them.</p>
+        <p>At street level, the surroundings matter in several ways. Leaves intercept sunlight and lose water to the air. Pavement and buildings absorb energy during the day and release some of it later. A patch of shade can make one spot more comfortable immediately, while a larger area of trees can also influence the air moving through the block.</p>
+        <p>Those observations raise a question about scale. A tree on a single property can shade the sidewalk beneath it. Across a whole block, tree crowns can also cover roads, yards, and other surfaces that would otherwise be exposed to sun. Measuring cover in both areas lets researchers ask which surroundings best explain the air temperature at a particular spot.</p>
+      </section>
+
+      <section id="methods" class="paper-section" tabindex="-1">
+        <h2>Methods</h2>
+        <h3>Measuring heat by bicycle</h3>
+        <p>The researchers rode ten routes across Madison during the summer of 2016. Their bicycle-mounted sensor recorded air temperature about every five meters. They rode the routes repeatedly in the afternoon and revisited four of them at night.</p>
+        <p>A ride takes time, and a summer afternoon may warm or cool while the rider is moving. The team compared each mobile measurement with simultaneous readings from fixed sensors. In this comparison, a temperature difference describes how much warmer or cooler the bicycle location was than the reference locations at that moment.</p>
+        <h3>Measuring what surrounds each reading</h3>
+        <p>Imagine drawing four circles around each point on the route, with radii of 10, 30, 60, and 90 meters. The researchers calculated the share of each circle covered by tree canopy and the share covered by impervious surfaces. A road beneath a tree crown contributes to both shares.</p>
+        <p>The smallest circle represents the immediate surroundings of the sensor. The largest brings much of a block into the calculation. Repeating the analysis at each radius shows how the relationship changes as the surroundings include more of the neighborhood.</p>
+        <p>The study used statistical models to estimate the joint relationship between land cover and temperature. This allowed the estimated cooling from additional canopy to vary with both the existing canopy and the amount of pavement nearby. The blank spaces in the full study’s figures correspond to combinations of cover the researchers rarely or never observed.</p>
+      </section>
+
+      <section id="results" class="paper-section" tabindex="-1">
+        <h2>Results</h2>
+        <h3>Daytime cooling</h3>
+        <p>During the day, the relationship between canopy and air temperature was strongest when cover was measured 60 to 90 meters around each reading. At those distances, temperatures dropped more sharply above roughly 40% canopy. The exact amount of cooling also depended on the amount of impervious surface.</p>
+        <p>One comparison from the model holds impervious cover low and varies canopy within a 90-meter radius. The chart shows two increases of the same size. Its bars represent the extra cooling estimated for each increase.</p>
+
+        <figure class="figure" id="figure-1" tabindex="-1" aria-labelledby="figure-caption">
+          <p class="figure-label">Figure 1</p>
+          <h3>More canopy, more cooling</h3>
+          <p class="figure-subtitle">Estimated daytime cooling in a low-pavement area</p>
+          <div class="chart" aria-hidden="true">
+            <span class="chart-unit">Cooling (°C)</span>
+            <div class="chart-scale"><span>1.0</span><span>0.5</span><span>0</span></div>
+            <div class="chart-plot">
+              <div class="chart-column"><div class="chart-bar" style="--cooling: 30%"><span>0.3 °C</span></div></div>
+              <div class="chart-column"><div class="chart-bar" style="--cooling: 80%"><span>0.8 °C</span></div></div>
+            </div>
+            <div class="chart-labels"><span>0% to 40%</span><span>40% to 80%</span></div>
+            <span class="chart-axis">Increase in tree canopy cover</span>
+          </div>
+          <figcaption id="figure-caption">At a 90-meter radius, increasing canopy from 0% to 40% corresponded to about 0.3 °C of cooling. Going from 40% to 80% added about 0.8 °C. The estimates come from the results accompanying Figure 3D of the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6462107/#fig03">original paper</a>.</figcaption>
+        </figure>
+
+        <h3>After sunset</h3>
+        <p>At night, the hottest and coolest points on a ride were closer together, with an average difference of 2.1&nbsp;°C. The association between canopy and cooler air weakened. Areas with more impervious cover tended to remain warmer.</p>
+        <p>Consider two streets with a similar amount of shade during the day. If the first street is surrounded by parking lots and buildings while the second has more open soil and vegetation, the surfaces around them may release different amounts of heat after sunset. Daytime shade and nighttime heat retention are separate questions to ask about the same street.</p>
+      </section>
+
+      <section id="discussion" class="paper-section" tabindex="-1">
+        <h2>Discussion</h2>
+        <p>A city deciding where to plant trees could consider canopy at more than one distance. A short walk to a bus stop might benefit from a tree placed next to the waiting area. Cooling air across an entire block could require several planting sites and enough room for the trees to grow. Both decisions depend on which part of the street people use and when it gets hot.</p>
+        <p>The shape of the canopy–temperature relationship also raises a question about preserving mature trees. A large crown can cover more of a block than a newly planted tree will cover for years. Mapping existing canopy gives a city some idea of how replacement planting would change shade as old trees are lost and new ones grow.</p>
+        <p>Pavement offers another point of intervention. Consider a library with a large parking area that stays warm in the evening. Shade trees might make the approach more comfortable on a summer afternoon. Replacing a portion of pavement with planted ground could change how much of the site stores and gives off heat. The most relevant choice depends on the time of day and the way people use the site.</p>
+        <h3>Applying the findings elsewhere</h3>
+        <p>The estimates are grounded in a particular city, climate, and set of routes. A planner using the study in another place could start by asking whether the city has similar block sizes, tree cover, and surfaces. They could then use local measurements to check the temperature differences that matter for their own streets.</p>
+        <p>Site visits can add details that a land-cover map misses. A school’s afternoon dismissal route might pass through a stretch with little shade even if its wider neighborhood has many trees. An area with a high share of pavement might include pedestrian shortcuts people use every day. Those details can help turn the block-scale measurements into specific questions about who experiences the heat.</p>
+      </section>
+
+      <section id="notes" class="paper-section" tabindex="-1">
+        <h2>Notes</h2>
+        <ol class="footnotes">
+          <li id="footnote-1" tabindex="-1"><strong>Impervious cover.</strong> The share of an area covered by surfaces that prevent water from soaking into the ground, such as roads, roofs, and paved paths. Overhanging tree crowns can count toward canopy cover in the same area.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
